@@ -1,0 +1,230 @@
+I can prove **\(P_{\rm succ}\le \tfrac12\) whenever the ancilla row has support on at most three outputs**, for arbitrary complex \(U\). This includes a three-port interferometer in which all three possible assignments of the ancilla photon interfere. I also get a sufficient condition covering some interferometers with support four or five. I do **not** have a proof for unrestricted \(U(5)\), or for unrestricted real \(O(5)\).
+
+The most informative counterexample attempt I found has exact success \(17/36\). It identifies three Bell labels and disproves a stronger determinant inequality that would otherwise give a short proof of the conjecture.
+
+## 1. A determinant accounting identity
+
+Write \(M_e=N(e)/\sqrt{e!}\), interpreting the six terms in \(N\) with their multiplicities even when indices repeat. Then
+\[
+p(e\mid K)=\frac12|\langle K,M_e\rangle_F|^2.
+\]
+If \(e\) is conclusive, \(M_e=\lambda K\), so \(p(e\mid K)=2|\lambda|^2=2|\det M_e|\). Thus
+\[
+\boxed{\displaystyle P_{\rm succ}=\frac12\sum_{e\ {\rm conclusive}}|\det M_e|.}
+\tag{1}
+\]
+The restriction on the sum matters.
+
+Two immediate consequences hold for every \(U\).
+
+* **A triple bunch \(iii\) is never conclusive.** Its matrix is proportional to \(a_i b_i^T\).
+* **For a double bunch \(iij\),**
+  \[
+  \det M_{iij}=-2t_i^2\det[a_i,a_j]\det[b_i,b_j].
+  \tag{2}
+  \]
+  In particular the doubled port must have \(t_i\ne0\), and both displayed minors must be nonzero. The \(t_j a_i b_i^T\) term affects the amplitude but drops out of the determinant.
+
+There is also a quantitative bound on the entire double-bunch contribution. Put \(s_i=|t_i|^2,\ x_i=\|a_i\|^2,\ y_i=\|b_i\|^2\). Since \(AA^\dagger=BB^\dagger=I_2\),
+\(\sum_j|\det[a_i,a_j]|^2=x_i\), and likewise for \(B\). Applying Cauchy–Schwarz to (2) gives
+\[
+P_{\rm succ}^{(2,1)}
+\le \sum_i s_i\sqrt{x_i y_i}
+\le \frac12\sum_i s_i(1-s_i)
+=\frac12\left(1-\sum_i s_i^2\right).
+\tag{3}
+\]
+
+## 2. Proof for ancilla support at most three
+
+Choose three output ports containing \(\operatorname{supp}\tau\), padding with zero entries if necessary. Rephase their columns so their ancilla amplitudes are \(t=(t_1,t_2,t_3)^T\ge0\). Within this three-port block the signal occupies the two-dimensional plane \(D=t^\perp\). The two outside ports span another two-dimensional signal space \(O\).
+
+Choose real orthonormal coordinates on \(D\), and let \(v_i\in\mathbb R^2\) be the coordinates of the projection of port \(i\) onto \(D\). Then
+\[
+v_i^T v_j=\delta_{ij}-t_i t_j,\qquad
+\sum_i t_i v_i=0,\qquad
+\det[v_i,v_j]^2=s_k\quad(\{i,j,k\}=\{1,2,3\}).
+\tag{4}
+\]
+All the signal optics preceding this block form an arbitrary complex four-mode unitary, with row blocks written \([A_D\ A_O]\) and \([B_D\ B_O]\).
+
+The number of photons detected outside the block tells us exactly how many signal photons occupied \(O\). This separates three contributions to (1).
+
+**Both signal photons in \(O\).** Only a coincidence in the two different outside ports can contribute. Summing its determinant weight over the ancilla port gives at most
+\[
+|\det A_O\,\det B_O|.
+\tag{5}
+\]
+
+**One signal photon in each of \(D,O\).** Fix the outside port \(o\). Detection of the signal photon and ancilla inside the block induces a one-photon measurement on \(D\), with vectors \(z_h\) satisfying \(\sum_h z_h z_h^\dagger=I_D\). This follows directly from completeness of photon counting with the ancilla input fixed. The outcome matrix is
+\[
+a_o(B_Dz_h)^T+(A_Dz_h)b_o^T.
+\]
+Its absolute determinant is
+\(\big|\det[a_o,A_Dz_h]\det[b_o,B_Dz_h]\big|\).
+Cauchy–Schwarz and completeness bound the sum by the geometric mean of the sums of squared mixed \(D,O\) minors of \(A\) and \(B\).
+
+Set \(x=|\det A_D|\) and \(y=|\det B_D|\). Complementary minors of a four-dimensional unitary give \(|\det A_O|=y,\ |\det B_O|=x\). By Cauchy–Binet, each sum of squared mixed minors equals \(1-x^2-y^2\). Hence this sector contributes at most
+\[
+1-x^2-y^2
+\tag{6}
+\]
+to the determinant sum.
+
+**Both signal photons in \(D\).** Here \(M_e=A_DF_eB_D^T\), where \(F_e\) is a real symmetric \(2\times2\) matrix determined by the three-port block. The needed statement is
+\[
+\boxed{\displaystyle \sum_{e\ {\rm conclusive\ in\ this\ sector}}|\det F_e|\le1.}
+\tag{7}
+\]
+If either outside factor \(A_D,B_D\) is singular, the sector has no conclusive outcomes. Otherwise, the proof of (7) below applies even though those factors are arbitrary complex matrices.
+
+Combining (5)–(7) with (1) gives the slightly sharper result
+\[
+\boxed{\displaystyle
+P_{\rm succ}\le \frac{xy+(1-x^2-y^2)+xy}{2}
+=\frac{1-(x-y)^2}{2}\le\frac12.}
+\tag{8}
+\]
+
+### Proof of the three-port inequality (7)
+
+Ignore triple bunches, whose determinant vanishes. For the six double bunches and the one three-way coincidence, direct expansion gives
+\[
+\det F_{iij}=-2s_i s_k,\qquad
+\det F_{123}=1-2\sum_i s_i^2.
+\tag{9}
+\]
+For the first identity, the binary quadratic associated to \(F_{iij}\) has, up to a scalar, factors
+\[
+v_i,\qquad w_{ij}=t_jv_i+2t_iv_j.
+\tag{10}
+\]
+For the second, take the symmetric \(3\times3\) matrix \(H\) with zero diagonal and \(H_{ij}=t_k\) for distinct indices. Then \(F_{123}\) is its compression to \(t^\perp\), so
+\[
+\det F_{123}=t^T\operatorname{adj}(H)t,\qquad
+\operatorname{adj}(H)=tt^T-2\operatorname{diag}(s_1,s_2,s_3).
+\]
+
+Put \(S=\sum_i s_i^2\). If \(S\ge\tfrac12\), the absolute determinants of **all** seven patterns sum to
+\[
+2(1-S)+(2S-1)=1.
+\]
+This already proves (7), including the cases where a \(t_i\) vanishes.
+
+Suppose \(S<\tfrac12\), so all \(t_i>0\). On real symmetric \(2\times2\) matrices, the determinant quadratic form has signature \((1,2)\). Denote its polar form by \(g\). Two conclusive \(F\)'s must be proportional if they identify the same label, and \(g\)-orthogonal if they identify different labels. Indeed, \(F\mapsto A_DFB_D^T\) multiplies the determinant and its polar form by a common nonzero scalar, and the four Bell matrices are pairwise orthogonal for that polar form. Consequently **at most two distinct negative-determinant lines** can contribute. Three mutually orthogonal negative lines would contradict the signature.
+
+It remains to account for patterns on the same line. The factorization (10) gives the complete list.
+
+* With the same doubled index \(i\), \(F_{iij}\) and \(F_{iik}\) are proportional exactly when \(s_i=1/3\). Indeed,
+  \[
+  t_jw_{ij}+t_kw_{ik}=(1-3s_i)v_i,
+  \]
+  and neither \(w\) is parallel to \(v_i\). Their combined determinant weight is \(2s_i(1-s_i)=4/9\).
+* With different doubled indices \(i,k\), proportional quadratics must have factors \(v_i,v_k\). Since the three \(v\)'s are pairwise nonparallel, this can occur only for \(F_{iij},F_{kkj}\) with \(s_j=2s_i=2s_k\), by (4) and (10). Thus \((s_i,s_j,s_k)=(1/4,1/2,1/4)\), and the combined weight is \(1/4\).
+
+In particular every negative line carries weight at most \(1/2\). If \(123\) is inconclusive, the two-line bound proves (7).
+
+If \(123\) is conclusive, its weight is \(1-2S\). Each singleton negative line has weight \(2s_i s_k\le S\), and the exceptional \(1/4\) line also has weight at most \(S\). Two such lines suffice for (7). The only remaining issue is a \(4/9\) line with \(s_i=1/3\).
+
+For that line, \(v_i^Tw_{ij}=0\). In orthonormal coordinates with first axis \(v_i/\|v_i\|\), its matrix is purely off-diagonal. Orthogonality to \(F_{123}\) therefore requires \((F_{123})_{12}=0\). Substitution from (4) gives, up to the sign of the second axis,
+\[
+(F_{123})_{12}=(s_k-s_j)\frac{1-2s_i}{1-s_i}.
+\]
+Hence \(s_j=s_k\), and all three \(s\)'s equal \(1/3\). In that balanced case the three \(v_i\) directions make angles of \(120^\circ\) with one another. The corresponding traceless symmetric matrices have pairwise determinant-polar products proportional to \(\cos(240^\circ)\ne0\). Only one negative line can accompany \(123\), for total weight \(4/9+1/3=7/9\). This finishes the proof.
+
+## 3. An interference-based construction and what it rules out
+
+Start with the usual balanced spatial beam splitters, so the two output arms are \(D=(A+B)/\sqrt2\) and \(O=(A-B)/\sqrt2\), componentwise in the two rails. Mix arm \(D\) and the ancilla in a balanced three-port interferometer. Explicitly, take
+\[
+V=\begin{pmatrix}
+\sqrt{2/3}&-1/\sqrt6&-1/\sqrt6\\
+0&1/\sqrt2&-1/\sqrt2
+\end{pmatrix},\qquad
+U=\begin{pmatrix}
+ V/\sqrt2&I_2/\sqrt2\\
+ V/\sqrt2&-I_2/\sqrt2\\
+ (1,1,1)/\sqrt3&0_{1\times2}
+\end{pmatrix}.
+\]
+The conditional conclusive probabilities are
+\[
+\begin{array}{c|cccc}
+ &\Phi^+&\Phi^-&\Psi^+&\Psi^-\\ \hline
+p_{\rm conclusive}&1/6&0&13/18&1
+\end{array}
+\qquad\Longrightarrow\qquad
+P_{\rm succ}=\frac{17}{36}.
+\]
+
+One can see where each probability comes from. The mixed \(D,O\) matrices are antisymmetric and recover \(\Psi^-\) with probability one. The outside coincidence contributes \(1/2\) for \(\Psi^+\). Inside the three-port block, \(123\) is proportional to \(I\) and contributes \(1/6\) for \(\Phi^+\). The two double bunches with doubled index 1 are proportional to \(X\) and add \(2/9\) for \(\Psi^+\). The other two negative lines align with neither remaining Bell axis.
+
+This example also gives the exact obstruction to dropping “conclusive” from (1):
+\[
+\sum_{\text{all }e}|\det M_e|
+=\underbrace{\tfrac14}_{O,O}
++\underbrace{\tfrac12}_{D,O}
++\underbrace{\tfrac14\cdot\tfrac53}_{D,D}
+=\frac76>1.
+\]
+Thus a proof based only on total absolute determinant, even for real optics, cannot work. Interference creates additional determinant weight. The loss comes from the inability to assign that weight to a **common Bell basis**.
+
+I also checked an opposite, fully delocalized construction analytically. The unphased five-port Fourier interferometer has \(P_{\rm succ}=0\), even allowing arbitrary input and output phases and permutations. Each entry of each \(M_e\), apart from a common nonzero factor for that entry, is a sum of six fifth roots of unity. Such a sum cannot vanish: its integer coefficient polynomial, reduced to degree at most four, would have to be a multiple of \(1+x+x^2+x^3+x^4\), whereas its coefficients sum to six. Every Bell matrix requires two zero entries. The same example shows that a Haar-generic \(U\) has zero exact success, since the entry-zero conditions are proper polynomial conditions. Random sampling without enforcing zeros is therefore particularly uninformative here.
+
+## 4. What first-click conditioning proves for general \(U\)
+
+There is a simple unrestricted bound that also certifies another exact subcase:
+\[
+\boxed{\displaystyle
+P_{\rm succ}\le\frac{4+2\sum_j\min(x_j,y_j)}{12}\le\frac23.}
+\tag{11}
+\]
+In particular, **the desired half bound holds whenever**
+\[
+\sum_j\min(x_j,y_j)\le1,
+\quad\text{equivalently}\quad
+\sum_j|x_j-y_j|\ge2.
+\tag{12}
+\]
+This condition allows full ancilla support.
+
+To prove it, the Gram operator of the four unnormalized states after annihilating a photon in port \(j\), expressed on the two input qubits, is
+\[
+G_j=s_j I+P_{a_j}\otimes I+I\otimes P_{b_j},
+\]
+where the \(P\)'s are unnormalized rank-one operators, with conjugations according to the amplitude convention. The three terms come from mutually orthogonal residual photon-number sectors. Let \(D_j\) be the contribution to this Gram operator from conclusive patterns, each weighted by its occupation \(e_j\). Then \(0\le D_j\le G_j\), and \(D_j\) is Bell-diagonal.
+
+For \(x_j\ge y_j\), choose \(W=2|a_j^\perp\rangle\langle a_j^\perp|\otimes I\), using a unit vector in the orthogonal direction. Every Bell diagonal entry of \(W\) is one, because each Bell state has maximally mixed local marginals. Therefore
+\[
+\operatorname{tr}D_j=\operatorname{tr}(WD_j)
+\le\operatorname{tr}(WG_j)=4s_j+2y_j.
+\]
+Interchange the qubits when \(y_j\ge x_j\), then sum over \(j\). Each successful pattern is counted three times, so \(\sum_j\operatorname{tr}D_j=12P_{\rm succ}\), proving (11).
+
+There is a specific reason a first-click argument allowing an *arbitrary* subsequent measurement cannot prove \(1/2\). Take the ordinary optimal vacuum analyzer and give the ancilla its own output. A uniformly ordered first click is the ancilla with probability \(1/3\), after which an unrestricted measurement distinguishes the intact Bell states perfectly. If the first click is a signal photon, the ordinary analyzer still succeeds on average with probability \(1/2\). This relaxation attains \(1/3+(2/3)(1/2)=2/3\). A sharper first-click proof must retain a restriction on the remaining measurement. The published vacuum and polarization-preserving bounds have their respective optical restrictions. [Calsamiglia–Lütkenhaus](https://arxiv.org/abs/quant-ph/0007058) · [Olivo–Grosshans, including the single-photon numerical result in Table II](https://arxiv.org/abs/1806.01243)
+
+## 5. The route I would pursue for supports four and five
+
+My proposed next reduction is to eliminate the choice of the two local rail bases **exactly**, and then bound sets of mutually compatible outcomes. It retains the common-basis constraint responsible for the loss in the \(17/36\) example.
+
+Rephase columns so \(t\ge0\), and introduce the rank-two projectors
+\[
+P=A^\dagger A,\qquad Q=B^\dagger B=I-tt^T-P.
+\]
+For each pattern let \(H_e\) be the real symmetric \(5\times5\) matrix obtained by contracting one of its three indices with \(t\), with the normalization giving \(M_e=AH_eB^T\). Set
+\[
+g_{ef}=\operatorname{tr}(P H_e\overline Q H_f^\dagger)
+       =\operatorname{tr}(M_eM_f^\dagger).
+\]
+For fixed \((t,P)\), the following test is exact.
+
+1. Retain each nonzero outcome satisfying
+   \[
+   P H_e\overline Q H_e^\dagger P=\frac{g_{ee}}2 P.
+   \]
+   These and only these outcomes have equal singular values, so each can individually be made conclusive by local basis choices.
+2. Join two retained outcomes if \(g_{ef}=0\) or \(|g_{ef}|^2=g_{ee}g_{ff}\). These conditions mean that the matrices are Hilbert–Schmidt orthogonal or proportional.
+3. The maximum success over the local basis choices is **one quarter of the maximum clique weight**, assigning vertex \(e\) weight \(g_{ee}\).
+
+For the sufficiency in step 3, take one representative unitary from each proportionality class in a clique. By left multiplication send the first to \(I\). Each other representative is a traceless two-dimensional unitary, hence, up to phase, \(\mathbf n\cdot\boldsymbol\sigma\) for a real unit vector \(\mathbf n\). Hilbert–Schmidt orthogonality makes these vectors mutually orthogonal. One simultaneous unitary conjugation takes them to Pauli axes, with signs absorbed into the phases. This realizes the whole clique in the specified Bell basis. Necessity follows immediately from the four Bell matrices.
+
+Thus the remaining conjecture is precisely that **every such clique has weight at most two**. The continuous variables for full support are four real parameters for \(t\) and eight for \(P\in\mathrm{Gr}_{\mathbb C}(2,4)\). A counterexample must have at least three distinct orthogonal matrix lines, must violate (12), and must have ancilla support at least four. These give concrete starting equations for either symbolic elimination or a counterexample search. I have not bounded all those cliques. In particular, the three-port proof uses the signature of the determinant on real symmetric **two-dimensional** signal quadratics, and that step does not yet extend to support four or five.

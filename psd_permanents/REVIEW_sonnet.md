@@ -1,0 +1,21 @@
+# Independent referee report (Sonnet 5.5, 2026-11-26)
+
+## 1. Statements
+- Marcus per-in-per as in STATEMENT.md (Zhang survey 1608.02844 wording; m = #blocks, k = block size; per A >= per P) matches Tubbenhauer's (m,k) convention, so (a), (b) are genuine special cases. Original 1965 Monthly text not consulted (not available to me either).
+- LSZ HK: per(A o B)^n <= per(A (x) B), A,B n x n PSD: claim (c) is a genuine special case.
+- m = 2 is quoted as known (Lieb 1966 / Djokovic 1969). Note the m=2 per-in-per form includes the term |per A12|^2; the proof just cites it. Tubbenhauer also covers m<=4, so nothing hinges on it.
+
+## 2. Proofs, line by line (all steps re-derived)
+- T1 (Wick/Gaussian) correct for complex vectors. T2: Dirichlet moments E[t1 log t1]=(1-H_d)/d, E[t_a log t1]=-H_d/d, E[q^2]=d(1+b)/(d+1), final algebra rearranges to the stated bound; correct, no real-only assumption (phase symmetry kills off-diagonals). T3: Carlen-Lieb-Loss holds for complex matrices; AM-GM step fine.
+- Rank reduction: A = V*V with V d x N, d=2 (rank<2 embeds). Scaling v_t -> lambda_t v_t: per A and per P both scale by prod|lambda_t|^2 (checked, including conj/linear bookkeeping: PROOF line 40 wording is reversed vs line 41; cosmetic). per P > 0 shown via Gram of symmetrised tensors. No hidden real assumption.
+- Thm 1(a): L(b) chain, the log(1+2h)<=2h step, positivity N-2/3-m = m(k-1)-2/3 > 0, C_{m,k} ratios in m and k (re-derived: sqrt2(2m+3)/e^2 and prod(mk+i)/(e(k+1))^m), tails m=4 (10/3>e), m=3,k>=4 (14/5>e), all correct. C_{5,2}=2.6696 ok. Lemma 1A (m=3,k=2,3): row-sum bound 3*lambda_max(R), vertex enumeration (c<=2: perms of (1,a,0); c>=2: (1,1,t)), D(s), U(s), k=3 factor 16800/630*e^-3 = 1.3277: all correct. I re-ran cert_m3_rank2.py under nice (needs sympy; 5 s): passes, min D(s0)-U(s1)=0.07758, k=3 factor 1.32766. Minor: the exact-enumeration asserts use a 1e-25 tolerance / sampled fallback, i.e. not literally exact; the interval part is rigorous and the analytic gap bound of Astra covers it.
+- Thm 1(b): d=3 closed form L(1/3) correct; L convex, L'(1/3)=m(k-3/2)-3/4>0 so min at b=1/3 (the "20001-point grid" remark is unnecessary). My independent recomputation (mpmath 40 digits, own code, plus 4001-point minimisation of L(b) agreeing with the closed form): of the cells 5<=m<=15, 2<=k<=8 not covered by Tubbenhauer's cutoff 2^k-1 >= m(m-1)(2m-1)/(6 floor(m/2)) and (5,k>=3), exactly 45 remain and 41 have L(1/3)>0; failures (5,2),(6,2),(7,2),(8,2) with -1.2126,-0.9442,-0.5533,-0.0530. Certification is high-precision floating point (margins >= 0.546), not interval/exact arithmetic; the claim in STATUS "integer comparison" is a hand statement, not a script. The 45-count depends on the exact reading of an unrefereed theorem (Lean with literature axioms). Scope caveat: this is Marcus only for matrices of rank<=3, not a closure of the cell.
+- Thm 2: scaling invariance under diagonal D, E verified for both sides; Gram of u_i(x)v_j in C^4 with R_u(x)R_v and purity ab; upper bound via min(a,b)<=sqrt(ab); f(n) algebra (using log4p<=4p-1, p-1/4<=3/4) correct, f(4)=0.4478, f(5)=4.39; increment bound (2n+1 factors >= n^2+4, lgamma(n+2)<=(n+1)log(n+1), (n^2+4)/(n+1) increasing) correct. n<=3: tr identity per(A o B)=tr(Pi(A)Pi(B)^T)/n! correct over C; Pi scaling by (prod d)^2 scalar so POT applies to any PSD; Lieb on diagonal blocks of A (x) B (permutation similarity) correct. n=3 part holds for all PSD; n=4 only rank<=2 (so (c) is NOT all PSD of order 4).
+
+## 3. Numerics (mine, one process, nice -n 10, 50-digit Glynn at the minimisers)
+Complex rank-2 PSD A, L-BFGS over the 2N complex entries, 4-6 starts; ratio per A / per P at the minimiser: (3,2) 2.0718, (4,2) 5.2215, (3,3) 5.6744, (5,2) 16.295 (all > 1; (5,2) > 2.6696). HK, both rank 2, random + minimised: n=3 margin 2.1609, n=4 margin 6.7310 (log per(A(x)B) - n log per(A o B), 50 digits), both far above proved bound f(4)=0.448. No violation.
+
+## Verdicts
+- (a) VALID WITH FIXES (cosmetic: conj wording, approximate constants; m=2 relies on cited Lieb/Djokovic).
+- (b) VALID WITH FIXES (state that certification is multiprecision not exact/interval; cell list depends on Tubbenhauer v1; say "rank<=3 only").
+- (c) VALID WITH FIXES (n<=3 part is a short corollary of Bapat-Sunder POT + Lieb, likely folklore; rank<=2 for n>=4 is the real content).

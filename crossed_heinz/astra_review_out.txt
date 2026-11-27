@@ -1,0 +1,20 @@
+**Verdict: fixable.** The pair-dependent small-\(t\) inequality for every unitarily invariant norm is correct. The proposition overclaims strictness. For noncommuting \(3\times3\) pairs, the proof gives strictness for \(k=2,3\). Equality can persist for \(k=1\) throughout \(0<t<1\).
+
+**Errors**
+
+1. **Major — the operator-norm strictness claim is false.** Take \(A=2\oplus X\) and \(B=2\oplus Y\), where \(X,Y\) are any noncommuting positive definite \(2\times2\) contractions. Both \(C_t\) and \(A+B\) have scalar block \(4\), and their other blocks have norm at most \(2\). Thus \(\|C_t\|_{\rm op}=\|A+B\|_{\rm op}=4\) for every \(0<t<1\). This also refutes the equality interpretation in the first remark. Change “the Ky Fan inequalities are strict” to “the Ky Fan inequalities for \(k=2,3\) are strict.” [Proposition](PROOF.md:4) · [First remark](PROOF.md:42)
+2. **Moderate — degeneration of \(t_0\) is unsupported.** The proof supplies a pair-dependent interval. It gives no sequence along which the *maximal* validity radius tends to zero. Indeed, scaling \((A,B)\) to \((\varepsilon A,\varepsilon B)\) sends both matrices toward singularity while preserving every validity interval exactly. Say “the proof gives no uniform lower bound.” [Final remark](PROOF.md:44)
+
+**Proof checks and gaps**
+
+- **Algebra and resolvent pass.** The product expansion has the stated factor order, so \(E=-(\log A-\log B)(A-B)\). The resolvent difference has the stated positive sign. Congruence gives \(I\pm T_u>0\), hence \(\|T_u\|_{\rm op}<1\). The factor \(4\) is correct, and the integrand is \(O(u^{-2})\) at infinity.
+- **Projected trace passes.** Cyclicity gives \(\operatorname{tr}(PW^{-1}MW)=\operatorname{tr}(WPW^{-1}M)=\operatorname{tr}(PM)\). For \(M=T_u^2(I-T_u^2)^{-1}\), positivity and \(\ker M=\ker T_u\) give equality precisely when \(T_uP=0\). Since \(W_u\) preserves \(\operatorname{ran}P\) invertibly, this is equivalent to \(DP=0\).
+- **The tied-eigenvalue derivative is correct.** The missing justification is one line of degenerate perturbation theory. On a \(\lambda\)-eigenspace of \(H\) with projection \(Q\), the first variation of \((H+tE)^*(H+tE)\) compresses to \(\lambda Q(E+E^*)Q\). Taking square roots gives the eigenvalues of \(Q(E+E^*)Q/2\) as the first-order singular-value shifts. Selecting the largest shifts at the cutoff gives exactly the stated maximum over \(P\).
+- **Rank-two strictness passes.** Hermiticity and \(DP=0\) give \(D=(I-P)D(I-P)=d(I-P)\), since \(I-P\) has rank one. Thus \([S,D]=0\). For a noncommuting pair every admissible projected trace is strictly negative, and compactness makes their maximum strictly negative. Tian–Xu supplies the non-strict \(k=1\) bound, so Fan dominance completes the main claim. [Tian–Xu, v2](https://arxiv.org/abs/2611.22363v2)
+
+**Novelty.** I found no prior statement of this exact fixed-pair Ky Fan 2 result. I would call it a modest, elementary endpoint observation, with priority unverified. The sign even has a short scalar-functional-calculus proof. For \(Sv=sv\), put \(f_s(x)=(x-s)(\log x-\log s)\ge0\). Since \((A-sI)v=-(B-sI)v\),
+\[
+-\langle v,Ev\rangle
+=2\langle v,[f_s(A)+f_s(B)]v\rangle\ge0,
+\]
+with equality exactly when \(Dv=0\). Summing over an \(S\)-eigenbasis of \(\operatorname{ran}P\) gives step 4 directly. The nearby published results cover the central \(t\)-interval or dimension two, leaving this fixed-pair endpoint statement distinct. [Kittaneh–Ricard](https://doi.org/10.1016/j.laa.2025.02.004) · [Sababheh–Bourin](https://arxiv.org/abs/2610.04567v2)
