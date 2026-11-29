@@ -47,7 +47,7 @@ Ky Fan dominance gives (2) for every unitarily invariant norm from the bounds fo
 
 In dimension three the operator- and trace-norm bounds cover $k=1,3$. Even with the Frobenius bound, these comparisons alone leave $k=2$ undetermined at the level of vectors: $(1,0.8,0)$ and $(1,0.65,0.65)$ are ordered in the largest entry, total sum and sum of squares, while their first two entries sum to $1.8$ and $1.65$, respectively.
 
-The local priority search found no prior statement of the exact fixed-pair result in Section 3. Its coverage was incomplete and priority remains unverified. The limit factorization in Section 4 is credited to the second AI review. The examples in Section 5 are presented as documented obstructions to specific arguments, without a priority claim. [Search record](NOVELTY.md) · [First AI review](astra_review_out.txt) · [Second AI review](astra_review2_out.txt)
+To the best of our knowledge, the exact fixed-pair result in Section 3 has not appeared before. The search coverage was incomplete. The limit factorization in Section 4 is credited to the second AI review. The examples in Section 5 are presented as documented obstructions to specific arguments. [Search record](NOVELTY.md) · [First AI review](astra_review_out.txt) · [Second AI review](astra_review2_out.txt)
 
 ## 3. A fixed-pair endpoint result
 

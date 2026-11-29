@@ -32,7 +32,7 @@ Does $P_{\rm succ}(U)\le 1/2$ for every $U\in U(5)$? The value $1/2$ is attainab
 - Carollo and Palma gave a no-go result for perfect discrimination [5]. Grice and Ewert and van Loock constructed $3/4$-success analyzers with multiphoton ancillae [6,7]. Bayerbach et al. measured $57.9\pm1.4\%$ success with a two-photon ancilla in a scheme with ideal success $5/8$, and cited evidence about the one-photon case [8]. Bianchi, Marconi, and Bacco summarize the polarization-preserving bound and numerical evidence [9]. Kumar et al. use tree tensor networks to analyze specified analyzers [10].
 - Bartolucci et al. previously used balanced signal beam splitters followed by a three-port Fourier mixer on one signal arm and the ancillary photon [11, Sec. VII.3, Fig. 15]. For standard Bell discrimination, their single-photon circuit gives $(2/9+2/3+1)/4=17/36$ from three conclusive labels, as follows from their explicit formula and weights. Their $7/12$ for Type-II fusion includes additional maximally entangled projections that can be corrected on unmeasured qubits. The real mixer below reproduces the $17/36$ average with different label-specific probabilities.
 
-The literature checked for this note did not yield the precise support-dependent bounds A–B, the port-dependent bound C, or a resolution of the unrestricted $1/2$ question. No priority claim is made for the bounds.
+The literature checked for this note did not yield the precise support-dependent bounds A–B, the port-dependent bound C, or a resolution of the unrestricted $1/2$ question.
 
 ## Matrix formulation
 

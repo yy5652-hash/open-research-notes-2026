@@ -27,7 +27,7 @@ We consider \(m\ge2\), primarily at \(p=2\), where \(\|\cdot\|_2=\|\cdot\|_F\). 
 - **Carptopus [3], Theorem 1.3 and §§6–7.** The sharp Frobenius bound \(L\) for totals of rank at most two in every ambient dimension \(n\ge3\), the equal-edge two-step chain with a two-summand witness, and the two-edge path analysis are prior results. The compressed Gram representation, weighted entry sum, two-index estimate and rank-two equality mechanism also come from this work. The rank-two equality classification in §3 below extracts the equality conditions from that proof. The invertible-cycle lower limit follows by adding a closing edge to the published witness. Our cycle result concerns the upper bound for arbitrary decompositions and strictness at nonzero edge weights.
 - **Bourin and Lee [4], Theorem 3.4 at \(\beta=1/2\) and Corollary 3.7, and Bourin and Zhang [5], Theorem 7.12.** The constant-one norm inequality for actual tuples with polar-Hermitian total is prior work. Multiplication by a scalar phase extends it to a total with a polar unitary whose square is scalar. The extension to the relaxed block denominator below uses a separate argument.
 
-Priority statements about the additions below are limited to the searches documented in the rounds and referee reports. Several indexes or direct retrievals were incomplete. The Carptopus source is a public-beta preprint.
+The literature searches for the additions below are documented in the rounds and referee reports. Several indexes or direct retrievals were incomplete. The Carptopus source is a public-beta preprint.
 
 ## 2. Dimension two and a dual denominator
 
